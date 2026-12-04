@@ -1,4 +1,4 @@
-# India Tax Calculator (local-only)
+# India Tax Calculator 
 
 A personal web app for Indian income tax: advance tax, RSU/ESPP taxation from Fidelity/Shareworks statements,
 old vs new regime comparison, Schedule FA, and a per-FY document vault.
