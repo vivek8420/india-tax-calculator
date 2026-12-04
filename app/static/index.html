@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Tax · Local</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₹</text></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">₹</span>
+    <div>
+      <div class="title">My Tax</div>
+      <div class="subtitle">🔒 Private: runs only on this Mac</div>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="dashboard" class="active">Dashboard</button>
+    <button data-tab="income">Incomes &amp; Deductions</button>
+    <button data-tab="rsu">RSU / Stocks</button>
+    <button data-tab="documents">Documents</button>
+  </nav>
+  <div class="top-controls">
+    <div class="pswitch" id="profileSwitch"></div>
+    <select id="fySelect" title="Financial year"></select>
+    <button class="ghost" id="pdfBtn" title="Export everything (all tabs, every calculation) as one PDF">⤓ PDF</button>
+    <button class="primary" id="uploadBtn">⬆ Upload files</button>
+    <button class="icon-btn" id="settingsBtn" title="Settings">⚙</button>
+  </div>
+</header>
+
+<main>
+  <section id="tab-dashboard" class="tab active"></section>
+  <section id="tab-income" class="tab"></section>
+  <section id="tab-rsu" class="tab"></section>
+  <section id="tab-documents" class="tab"></section>
+</main>
+
+<input type="file" id="fileInput" multiple accept=".pdf,.csv,.xlsx,.xlsm,.txt,.json,.png,.jpg,.jpeg" hidden>
+
+<div id="dropOverlay" class="drop-overlay hidden">
+  <div class="drop-card">
+    <div class="drop-icon">📄</div>
+    <div class="drop-title">Drop your files to add them</div>
+    <div class="muted">Payslips · Fidelity / Shareworks / IBKR · Zerodha / Upstox / Groww P&amp;L · Tax challans · Form 16 · AIS</div>
+  </div>
+</div>
+
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head">
+    <h3>Reading your files <span class="muted small" id="drawerWho"></span></h3>
+    <button class="icon-btn" id="drawerClose">✕</button>
+  </div>
+  <div id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<footer class="foot">Estimates for planning. Check against Form 16 / AIS before filing, or ask a CA.</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
